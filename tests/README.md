@@ -103,6 +103,7 @@ variables.
 | `testFISSAgrouping` | per-ROI-count FISSA merge; a session mixing 256×256 and 256×128 keeps each tif's own group |
 | `testLabelImg2moCorROI` | segmentation label image → `moCorROI`: the field set `TIFcatROIgui` writes, closed **traced** outlines (an angular sort folds on a concave mask, and that polygon is what FISSA turns into a neuropil annulus), row-major ID order, and the area/edge/dilate QC filters |
 | `testConsensusROIsets` | voting across per-tif ROI sets: `minVotes` = 1 is the union and = nSets the strict inner join, per-cell detection counts, no merging of adjacent cells, and errors for an impossible threshold or mismatched frame sizes |
+| `testSignFlipPerm` | the exact sign-flip permutation test: p against an independent enumeration, the smallest attainable p in each regime, the same p whatever the units of the data, a matrix never pooled into one test unless asked, false-positive rate and power on simulated noise, and the documented failure when the symmetry assumption is broken |
 | `testHeadlessConfig` | every `processAnimal2Pheadless` selector form (indices, names, regexp, logical mask, `'auto'` bytes heuristic), stage ranges, the calibrated ROI defaults, and — the point of the test — that a selector matching **nothing** errors instead of silently relabelling the whole session |
 
 **integration/**
