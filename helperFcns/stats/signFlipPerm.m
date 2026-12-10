@@ -19,7 +19,7 @@ function [p,pMin,rMean] = signFlipPerm(r,opts)
 %   Above that, 'nPerm' random patterns are drawn and the observed pattern
 %   is counted with them, so p is never zero (Phipson & Smyth 2010).
 %
-%   One test or several: say which
+%   One test or several: 
 %   ------------------------------
 %   All the values of one test are treated as repetitions of the same
 %   measurement. That is right for the trials of one cell. It is wrong for a
@@ -102,6 +102,7 @@ function [p,pMin,rMean] = signFlipPerm(r,opts)
 %       randomization test on paired differences).
 %     Phipson B, Smyth GK (2010) Permutation P-values should never be zero.
 %       Stat Appl Genet Mol Biol 9: Article 39.
+%     See also: https://github.com/netneurolab/netneurotools/blob/main/netneurotools/stats/permutation_test.py
 
 arguments
     r double
@@ -133,7 +134,7 @@ for k = 1:numel(samples)
 end
 end
 
-%% ---- one test on one set of values ----
+%% ---- one sign-flip permutation test on one set of values ----
 function [p,pMin,rMean] = oneTest(r,opts)
 p = NaN;
 pMin = NaN;
@@ -160,9 +161,21 @@ end
 
 obs = sum(r);
 if exact
+    % eg n = 3
+    % dec2bin      signs
+    % 000        -1 -1 -1    every value flipped
+    % 001        -1 -1 +1
+    % 010        -1 +1 -1
+    % 011        -1 +1 +1
+    % 100        +1 -1 -1
+    % 101        +1 -1 +1
+    % 110        +1 +1 -1
+    % 111        +1 +1 +1    nothing flipped: the data as observed
     signs = 2*(dec2bin(0:2^n-1,n) - '0') - 1;      % 2^n-by-n of +1/-1, every pattern once
     null = signs*r;
-else
+
+else 
+    % monte carlo
     stream = RandStream('threefry','Seed',opts.seed);
     signs = 2*(rand(stream,opts.nPerm,n) > 0.5) - 1;
     null = [signs*r; obs];                          % the observed pattern, counted once
