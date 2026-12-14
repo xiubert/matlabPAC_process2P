@@ -499,6 +499,9 @@ helperFcns/
   plotting/           — SEM shaded plots (fillSEMplot), regression plots (regPlot),
                         paper-style formatting, figure export
   sound/              — Ephus .signal file inspection (inspectSignalObject)
+  stats/              — exact sign-flip permutation test on one value per trial
+                        (signFlipPerm); it calls nothing else in this repo, so
+                        the file can be copied and used on its own
   general/            — utility functions (SEMcalc, sigDiffCalc, scaleZeroToOne, zero2nan)
 ```
 
